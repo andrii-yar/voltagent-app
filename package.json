@@ -13,6 +13,7 @@
     "volt": "volt"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.50",
     "@ai-sdk/openai": "^2.0.73",
     "@voltagent/cli": "^0.1.10",
     "@voltagent/core": "^1.0.0",
@@ -21,6 +22,7 @@
     "@voltagent/server-hono": "^1.0.0",
     "ai": "^5.0.102",
     "dotenv": "^16.4.7",
+    "rss-parser": "^3.13.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {

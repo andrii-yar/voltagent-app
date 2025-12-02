@@ -4,14 +4,18 @@ import { LibSQLMemoryAdapter } from "@voltagent/libsql";
 import { createPinoLogger } from "@voltagent/logger";
 import { openai } from "@ai-sdk/openai";
 import { honoServer } from "@voltagent/server-hono";
-import { expenseApprovalWorkflow } from "./workflows";
-import { weatherTool } from "./tools";
+import { rssNewsletterWorkflow } from "./workflows";
+import { initializeSchema } from "./db";
 
 // Create a logger instance
 const logger = createPinoLogger({
   name: "voltagent-app",
   level: "info",
 });
+
+// Initialize database schema for RSS newsletter workflow
+// This creates the necessary tables if they don't exist
+await initializeSchema("file:./.voltagent/newsletter.db");
 
 // Configure persistent memory (LibSQL / SQLite)
 const memory = new Memory({
@@ -23,9 +27,9 @@ const memory = new Memory({
 
 const agent = new Agent({
   name: "voltagent-app",
-  instructions: "A helpful assistant that can check weather and help with various tasks",
+  instructions:
+    "A helpful assistant that can check articles and create a newsletter according to requirements",
   model: openai("gpt-4o-mini"),
-  tools: [weatherTool],
   memory,
 });
 
@@ -34,7 +38,7 @@ new VoltAgent({
     agent,
   },
   workflows: {
-    expenseApprovalWorkflow,
+    rssNewsletterWorkflow,
   },
   server: honoServer(),
   logger,
